@@ -48,10 +48,10 @@ options (such as TLS session sharing and connection reuse).
 
 ## Requirements
 
-- PHP **8.0+**
+- PHP **8.2+** (PHP 8.0 and 8.1 users stay on 4.0.x)
 - `ext-soap`, `ext-curl`, `ext-libxml`
 
-The library is tested in CI against PHP **8.1, 8.2, 8.3, 8.4 and 8.5** (including a TLS suite).
+The library is tested in CI against PHP **8.2, 8.3, 8.4, 8.5 and 8.6** (including a TLS suite).
 
 > **Upgrading from 3.x?** 4.0 moves the client out of the now-reserved `Soap\` namespace into
 > `Meabed\ParallelSoap\`. Change `use Soap\ParallelSoapClient;` to

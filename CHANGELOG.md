@@ -5,6 +5,13 @@ All notable changes to `meabed/php-parallel-soap` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Requires PHP 8.2+.** PHP 8.0 and 8.1 are end of life; Composer keeps projects on those
+  versions on 4.0.x. CI now tests PHP 8.2, 8.3, 8.4, 8.5 and 8.6.
+
 ## [4.0.0] - 2026-06-17
 
 ### Breaking
@@ -59,4 +66,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#11]: https://github.com/meabed/php-parallel-soap/issues/11
 [#180]: https://github.com/meabed/php-parallel-soap/pull/180
 [@c266]: https://github.com/c266
+[Unreleased]: https://github.com/meabed/php-parallel-soap/compare/4.0.0...HEAD
 [4.0.0]: https://github.com/meabed/php-parallel-soap/compare/3.0.1...4.0.0

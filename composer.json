@@ -62,13 +62,13 @@
   },
   "extra": {
     "branch-alias": {
-      "dev-master": "4.0.x-dev"
+      "dev-master": "4.1.x-dev"
     }
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
   "require": {
-    "php": ">=8.0",
+    "php": ">=8.2",
     "ext-soap": "*",
     "ext-curl": "*",
     "ext-libxml": "*",

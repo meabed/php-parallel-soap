@@ -182,4 +182,4 @@ they never break the build.
 
 The project follows **PSR-2** (`composer check-style` / `composer fix-style`) and is analysed
 with **PHPStan** at level 5 (`composer stan`). Please run `composer ci` before opening a pull
-request; CI runs the same checks across PHP 8.1–8.5.
+request; CI runs the same checks across PHP 8.2–8.6.

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1005a60d114ee451f60a895dfc6a70ca",
+    "content-hash": "4684eb20809c6ca31e48f361703d78da",
     "packages": [
         {
             "name": "psr/log",
@@ -4170,7 +4170,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.0",
+        "php": ">=8.2",
         "ext-soap": "*",
         "ext-curl": "*",
         "ext-libxml": "*"
