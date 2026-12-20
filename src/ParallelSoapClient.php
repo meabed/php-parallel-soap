@@ -367,11 +367,7 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
      */
     public function callOne(string $method, array $args)
     {
-        if (version_compare(PHP_VERSION, '8.0.0', '>=')) {
-            parent::__soapCall($method, $args);
-        } else {
-            parent::__call($method, $args);
-        }
+        parent::__soapCall($method, $args);
         /** parse the xml response or throw an exception */
         $this->xmlResponse = $this->run([$this->lastRequestId]);
         return $this->getResponseResult($method, $args);
@@ -389,11 +385,7 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
     {
         /** generate curl session and add the soap requests to execute it later  */
         try {
-            if (version_compare(PHP_VERSION, '8.0.0', '>=')) {
-                parent::__soapCall($method, $args);
-            } else {
-                parent::__call($method, $args);
-            }
+            parent::__soapCall($method, $args);
             /**
              * Return the Request ID to the calling method.
              * These next lines should be a custom implementation based on your solution.
@@ -593,11 +585,7 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
                 if ($ch instanceof \Exception) {
                     throw $ch;
                 }
-                if (version_compare(PHP_VERSION, '8.0.0', '>=')) {
-                    $res = parent::__soapCall($this->soapMethodArr[$id], []);
-                } else {
-                    $res = parent::__call($this->soapMethodArr[$id], []);
-                }
+                $res = parent::__soapCall($this->soapMethodArr[$id], []);
                 /**
                  * Return the Request ID to the calling method.
                  * These next lines should be a custom implementation based on your solution.
@@ -636,11 +624,7 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
         $this->soapMethod = static::GET_RESPONSE_CONST;
 
         try {
-            if (version_compare(PHP_VERSION, '8.0.0', '>=')) {
-                $res = parent::__soapCall($method, $args);
-            } else {
-                $res = parent::__call($method, $args);
-            }
+            $res = parent::__soapCall($method, $args);
             $id = $this->lastRequestId;
             $this->addDebugData($res, $id);
         } catch (\Exception $ex) {
