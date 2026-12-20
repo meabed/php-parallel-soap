@@ -1,6 +1,9 @@
 path: ./
 jobs: 10
-cache: ./build/phplint-cache
+# phplint 9.8.4 always chains an APCu adapter and fails without ext-apcu (overtrue/phplint#269);
+# "never" is the only cache setting that runs everywhere.
+cache-adapter:
+  - never
 extensions:
   - php
 exclude:

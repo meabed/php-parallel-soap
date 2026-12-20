@@ -22,7 +22,7 @@
     "fix-style": "phpcbf src tests",
     "install-dev": "composer install --no-interaction",
     "install-prod": "composer install --no-dev --no-interaction",
-    "lint": "phplint",
+    "lint": "phplint lint",
     "stan": "phpstan analyse",
     "test": "phpunit",
     "test-cov": "phpunit --coverage-text --coverage-clover=coverage.xml",
@@ -75,9 +75,10 @@
     "psr/log": "~1.1 || ~2.0 || ~3.0"
   },
   "require-dev": {
-    "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0 || ^13.0",
+    "overtrue/phplint": "^9.8.4",
+    "phpstan/phpstan": "^2.4",
+    "phpunit/phpunit": "^11.5 || ^12.5 || ^13.5",
     "squizlabs/php_codesniffer": "^4.0",
-    "overtrue/phplint": "^9.6",
-    "phpstan/phpstan": "^2.1"
+    "symfony/string": "^7.3 || ^8.0"
   }
 }
