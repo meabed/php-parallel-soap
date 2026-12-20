@@ -62,6 +62,8 @@ final class SoapTestServer
     public function stop(): void
     {
         if (isset($this->process) && is_resource($this->process)) {
+            // PHP_CLI_SERVER_WORKERS forks workers that outlive a terminated master, so stop them first.
+            exec('pkill -TERM -P ' . proc_get_status($this->process)['pid']);
             proc_terminate($this->process);
             foreach ($this->pipes as $pipe) {
                 if (is_resource($pipe)) {
