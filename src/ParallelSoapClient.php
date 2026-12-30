@@ -29,7 +29,7 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
     /** @var array of all requests xml in the client */
     public $requestXmlArr = [];
 
-    /** @var string the xml returned from soap call */
+    /** @var string|\Exception|null the xml returned from soap call, or why the request failed */
     public $xmlResponse;
 
     /** @var string current method call */
@@ -304,8 +304,8 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
 
         // some .NET Servers only accept action method with ns url!! uncomment it if you get error wrong command
         /** return the xml response as its coming from normal soap call */
-        if ($shouldGetResponse && $this->xmlResponse) {
-            return $this->xmlResponse;
+        if ($shouldGetResponse) {
+            return (string)$this->xmlResponse;
         }
 
         $soapRequests = &$this->soapRequests;
@@ -370,6 +370,10 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
         parent::__soapCall($method, $args);
         /** parse the xml response or throw an exception */
         $this->xmlResponse = $this->run([$this->lastRequestId]);
+        if ($this->xmlResponse instanceof \Exception) {
+            $this->addDebugData($this->xmlResponse, $this->lastRequestId);
+            throw $this->xmlResponse;
+        }
         return $this->getResponseResult($method, $args);
     }
 
@@ -496,6 +500,11 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
             }
         } while ($active && $mrc === CURLM_OK);
 
+        // curl_errno() and curl_error() only see a transfer's result after curl_multi_info_read() has read it.
+        while (curl_multi_info_read($mh)) {
+            continue;
+        }
+
         /** assign the responses for all requests has been performed */
         foreach ($soapRequests as $id => $ch) {
             try {
@@ -507,7 +516,7 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
                 }
 
                 // @link http://stackoverflow.com/questions/14319696/soap-issue-soapfault-exception-client-looks-like-we-got-no-xml-document
-                if ($soapResponses[$id] === null) {
+                if ($soapResponses[$id] === null || curl_errno($ch) !== 0) {
                     throw new \SoapFault("HTTP", curl_error($ch));
                 }
             } catch (\Exception $e) {
@@ -533,7 +542,7 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
      *
      * @param array $requestIds
      *
-     * @return string $res
+     * @return mixed results by request id; for exactly one id, its raw XML or the exception
      */
     public function run(array $requestIds = []): mixed
     {
@@ -616,10 +625,10 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
      * @param string $method
      * @param string|array $args
      *
-     * @return string $res
+     * @return mixed $res
      * @throws \Exception|\SoapFault
      */
-    public function getResponseResult(string $method, $args): string
+    public function getResponseResult(string $method, $args): mixed
     {
         $this->soapMethod = static::GET_RESPONSE_CONST;
 
@@ -636,7 +645,9 @@ class ParallelSoapClient extends \SoapClient implements LoggerAwareInterface
         $this->soapMethod = '';
 
         $resFn = $this->resFn;
-        return $resFn($method, $res);
+        $result = $resFn($method, $res);
+        // Scalars have always been returned as strings in single mode; callers may compare them strictly.
+        return is_scalar($result) ? (string)$result : $result;
     }
 
 

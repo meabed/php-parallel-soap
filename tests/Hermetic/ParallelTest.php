@@ -72,4 +72,17 @@ class ParallelTest extends HermeticTestCase
         $this->assertFalse($client->getMulti());
         $this->assertEquals('13', $client->Add(['intA' => 3, 'intB' => 10]));
     }
+
+    public function testConnectionFailureYieldsSoapFaultAndQueuesNothing(): void
+    {
+        $client = $this->newClient(true, 'http://127.0.0.1:1/');
+        $first = $client->Add(['intA' => 4, 'intB' => 3]);
+        $second = $client->Add(['intA' => 5, 'intB' => 3]);
+
+        $responses = $client->run();
+
+        $this->assertInstanceOf(\SoapFault::class, $responses[$first]);
+        $this->assertInstanceOf(\SoapFault::class, $responses[$second]);
+        $this->assertSame([], $client->soapRequests);
+    }
 }

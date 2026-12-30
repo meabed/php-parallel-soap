@@ -63,4 +63,33 @@ class SingleTest extends HermeticTestCase
             $this->assertStringContainsString('looks like we got no XML document', $e->getMessage());
         }
     }
+
+    public function testReturnsTheResponseObjectWithoutAResultParser(): void
+    {
+        $client = $this->newClient(false)->setResFn(static fn ($method, $res) => $res);
+
+        $response = $client->Add(['intA' => 4, 'intB' => 3]);
+
+        $this->assertInstanceOf(\stdClass::class, $response);
+        $this->assertSame(7, $response->AddResult);
+    }
+
+    public function testScalarResultIsAString(): void
+    {
+        $this->assertSame('7', $this->newClient(false)->Add(['intA' => 4, 'intB' => 3]));
+    }
+
+    public function testConnectionFailureThrowsSoapFaultAndQueuesNothing(): void
+    {
+        $client = $this->newClient(false, 'http://127.0.0.1:1/');
+
+        try {
+            $client->Add(['intA' => 4, 'intB' => 3]);
+            $this->fail('Expected a SoapFault for an unreachable server.');
+        } catch (\SoapFault $e) {
+            $this->assertSame('HTTP', $e->faultcode);
+            $this->assertStringContainsString('connect', $e->getMessage());
+        }
+        $this->assertSame([], $client->soapRequests);
+    }
 }

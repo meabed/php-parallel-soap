@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.1] - 2026-12-30
+
+### Fixed
+
+- A single call that returns an object no longer fails with a `TypeError` when no `resFn` is set.
+  Scalar results are still returned as strings.
+- A failed connection, timeout or TLS error now gives a `SoapFault` with the curl message: thrown
+  in single mode, returned by `run()` in parallel mode. It used to give `null` or a `TypeError`,
+  and left an extra request in the queue.
+
 ## [4.1.0] - 2026-12-30
 
 ### Changed
