@@ -1,0 +1,21 @@
+# php-parallel-soap
+
+> PHP SOAP client that extends the native SoapClient, sends requests over curl, and can run many calls in parallel. PHP 8.2 or later. Composer package: meabed/php-parallel-soap. Class: Meabed\ParallelSoap\ParallelSoapClient.
+
+In parallel mode a method call returns a request id. `run()` sends the queue and returns an array of results by id, where a failed call is a `SoapFault` object.
+
+## Docs
+
+- [Skill](https://raw.githubusercontent.com/meabed/php-parallel-soap/master/skills/php-parallel-soap/SKILL.md): how to use the library, with the rules that are easy to get wrong
+- [README](https://raw.githubusercontent.com/meabed/php-parallel-soap/master/README.md): features, options and hooks
+- [Upgrading](https://raw.githubusercontent.com/meabed/php-parallel-soap/master/UPGRADING.md): from 3.x to 4.x
+- [Changelog](https://raw.githubusercontent.com/meabed/php-parallel-soap/master/CHANGELOG.md)
+
+## Examples
+
+- [Local example](https://raw.githubusercontent.com/meabed/php-parallel-soap/master/example/local.php): parallel calls and a fault against the local test server
+- [Quick start](https://raw.githubusercontent.com/meabed/php-parallel-soap/master/example/quickstart.php): a template for your own service
+
+## Optional
+
+- [Development](https://raw.githubusercontent.com/meabed/php-parallel-soap/master/docs/development.md): request lifecycle and the local SOAP server

@@ -84,7 +84,7 @@ $client = new ParallelSoapClient($wsdl, [
 
 $client->setMulti(false); // default
 
-$sum = $client->Add(['intA' => 4, 'intB' => 3]); // 7
+$sum = $client->Add(['intA' => 4, 'intB' => 3]); // "7": single calls return scalars as strings
 ```
 
 ### Parallel (multi) call
@@ -137,6 +137,8 @@ returns a string prefixed with `ParallelSoapClient::ERROR_STR` (`*ERROR*`).
 $responses = $client->run([$id1, $id3]); // only execute these two
 ```
 
+Pass at least two ids: with exactly one, `run()` returns that request's raw XML instead of an array.
+
 ## Configuration
 
 All hooks are passed through the constructor `$options` array (and are removed before being
@@ -156,7 +158,14 @@ Plus the runtime setters:
 - `setCurlOptions(array)` — any `CURLOPT_*` options (TLS, timeouts, proxies, verbosity…).
 - `setLogSoapRequest(bool)` — log every request payload through the PSR-3 logger.
 
-See the [`example/`](example) directory for complete, runnable scripts.
+See the [`example/`](example) directory for complete scripts. [`example/local.php`](example/local.php)
+runs against the local test server, without network access.
+
+## Coding agents
+
+Install the skill, which teaches an agent how to use this library, with
+`npx skills add meabed/php-parallel-soap`, or point the agent at
+[llms.txt](https://raw.githubusercontent.com/meabed/php-parallel-soap/master/llms.txt).
 
 ## How it works
 

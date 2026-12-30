@@ -1,6 +1,8 @@
 # Keep development-only files out of the Composer dist archive.
 /.github            export-ignore
 /example            export-ignore
+/skills             export-ignore
+/llms.txt           export-ignore
 /tests              export-ignore
 /.bumpversion.cfg   export-ignore
 /.editorconfig      export-ignore
